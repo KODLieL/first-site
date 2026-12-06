@@ -1,1 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KODLieL — Перший проєкт</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      color: #38bdf8;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    button {
+      margin-top: 16px;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    #counter {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Привіт! Я KODLieL</h1>
+    <p>Це мій перший веб-проєкт, створений та запущений зі смартфона через вайб-кодинг.</p>
+    <button onclick="addClick()">Натисни для перевірки</button>
+    <div id="counter">Натискань: 0</div>
+  </div>
 
+  <script>
+    let count = 0;
+    function addClick() {
+      count++;
+      document.getElementById('counter').innerText = 'Натискань: ' + count;
+    }
+  </script>
+</body>
+</html>
