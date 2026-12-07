@@ -81,6 +81,16 @@
     .sidebar.open {
       transform: translateX(0);
     }
+    .sticker {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 130px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  z-index: 50;
+    }
   </style>
 </head>
 <body>
@@ -91,6 +101,7 @@
     <p>Контакти</p>
   </div>
   <div class="card">
+    <img src="IMG_c0c536bc-f2e3-4180-8798-d805a4afaa89.webp" alt="Персонаж" class="sticker">
     <h1>Привіт! Я KODLieL</h1>
     <p>Це мій перший веб-проєкт, створений та запущений зі смартфона через вайб-кодинг та легке програмування.</p>
     <button onclick="addClick()">Натисни для перевірки</button>
