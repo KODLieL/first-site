@@ -91,12 +91,94 @@
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
   z-index: 50;
     }
+    /* Вікно калькулятора */
+.calc-modal {
+  display: none; /* спочатку прихований */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  width: 280px;
+  z-index: 80;
+  border: 1px solid #334155;
+}
+
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #f8fafc;
+  font-weight: bold;
+}
+
+.close-calc {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#calcDisplay {
+  width: 100%;
+  box-sizing: border-box;
+  height: 50px;
+  background: #0f172a;
+  color: #38bdf8;
+  border: none;
+  border-radius: 10px;
+  font-size: 24px;
+  text-align: right;
+  padding: 0 12px;
+  margin-bottom: 14px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-btn {
+  padding: 14px 0;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: #334155;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.calc-btn:active {
+  transform: scale(0.95);
+}
+
+.calc-btn.op {
+  background: #0284c7;
+}
+
+.calc-btn.clear {
+  background: #dc2626;
+}
+
+.calc-btn.eq {
+  background: #22c55e;
+  grid-column: span 2;
+}
   </style>
 </head>
 <body>
   <button id="menuBtn" class="menu-btn">&#9776</button>
   <div id="sidebar" class="sidebar">
-    <p>Калькулятор</p>
+    <p id="openCalc" style="cursor: pointer;">Калькулятор</p>
   </div>
   <div class="card">
     <img src="IMG_c0c536bc-f2e3-4180-8798-d805a4afaa89.webp" alt="Персонаж" class="sticker">
@@ -106,7 +188,38 @@
     <button onclick="resetClick()">Скинути</button>
     <div id="counter">Натискань: 0</div>
   </div>
+  <div id="calcModal" class="calc-modal">
+  <div class="calc-header">
+    <span>Калькулятор</span>
+    <button id="closeCalc" class="close-calc">✕</button>
+  </div>
+  <input type="text" id="calcDisplay" readonly placeholder="0">
+  <div class="calc-grid">
+    <button class="calc-btn clear" onclick="clearCalc()">C</button>
+    <button class="calc-btn op" onclick="deleteLast()">⌫</button>
+    <button class="calc-btn op" onclick="appendCalc('/')">÷</button>
+    <button class="calc-btn op" onclick="appendCalc('*')">×</button>
 
+    <button class="calc-btn" onclick="appendCalc('7')">7</button>
+    <button class="calc-btn" onclick="appendCalc('8')">8</button>
+    <button class="calc-btn" onclick="appendCalc('9')">9</button>
+    <button class="calc-btn op" onclick="appendCalc('-')">−</button>
+
+    <button class="calc-btn" onclick="appendCalc('4')">4</button>
+    <button class="calc-btn" onclick="appendCalc('5')">5</button>
+    <button class="calc-btn" onclick="appendCalc('6')">6</button>
+    <button class="calc-btn op" onclick="appendCalc('+')">+</button>
+
+    <button class="calc-btn" onclick="appendCalc('1')">1</button>
+    <button class="calc-btn" onclick="appendCalc('2')">2</button>
+    <button class="calc-btn" onclick="appendCalc('3')">3</button>
+    <button class="calc-btn" onclick="appendCalc('.')">.</button>
+
+    <button class="calc-btn" onclick="appendCalc('0')">0</button>
+    <button class="calc-btn" onclick="appendCalc('00')">00</button>
+    <button class="calc-btn eq" onclick="calculateResult()">=</button>
+  </div>
+  </div>
   <script>
     let count = 0;
     function addClick() {
@@ -123,6 +236,45 @@
   menuBtn.style.background = '#22c55e';
       sidebar.classList.toggle('open');
     });
+    const openCalcBtn = document.getElementById('openCalc');
+const closeCalcBtn = document.getElementById('closeCalc');
+const calcModal = document.getElementById('calcModal');
+const calcDisplay = document.getElementById('calcDisplay');
+
+// Відкрити калькулятор і закрити бічну панель
+openCalcBtn.addEventListener('click', () => {
+  calcModal.style.display = 'block';
+  sidebar.classList.remove('active');
+});
+
+// Закрити калькулятор
+closeCalcBtn.addEventListener('click', () => {
+  calcModal.style.display = 'none';
+});
+
+// Функції кнопок калькулятора
+function appendCalc(value) {
+  if (calcDisplay.value === 'Помилка') calcDisplay.value = '';
+  calcDisplay.value += value;
+}
+
+function clearCalc() {
+  calcDisplay.value = '';
+}
+
+function deleteLast() {
+  calcDisplay.value = calcDisplay.value.slice(0, -1);
+}
+
+function calculateResult() {
+  try {
+    if (calcDisplay.value === '') return;
+    const result = Function('"use strict";return (' + calcDisplay.value + ')')();
+    calcDisplay.value = Number.isFinite(result) ? Number(result.toFixed(8)) : 'Помилка';
+  } catch {
+    calcDisplay.value = 'Помилка';
+  }
+}
   </script>
 </body>
 </html>
